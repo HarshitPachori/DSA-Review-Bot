@@ -1,0 +1,14 @@
+name: Daily DSA Review
+on:
+  schedule:
+    - cron: '30 2 * * *' # 8:00 AM IST
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger due reviews
+        run: |
+          curl -sf -X POST "${{ secrets.VERCEL_URL }}/api/send-due-reviews" \
+            -H "X-Cron-Secret: ${{ secrets.CRON_SECRET }}"
